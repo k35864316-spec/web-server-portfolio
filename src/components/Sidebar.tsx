@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { C, NAV_HEIGHT } from "@/lib/theme";
+import { C, NAV_HEIGHT, THEME_KEY, type Theme } from "@/lib/theme";
 
 const ITEMS = [
   { id: "main", label: "Main" },
@@ -14,6 +14,23 @@ const ITEMS = [
 export default function Sidebar({ name }: { name: string }) {
   const [active, setActive] = useState("main");
   const [hover, setHover] = useState<string | null>(null);
+  const [theme, setTheme] = useState<Theme>("dark");
+
+  // 페이지 로드 시 <head> 스크립트가 적용한 테마를 버튼 상태에 맞춘다.
+  useEffect(() => {
+    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+  }, []);
+
+  function toggleTheme() {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // 저장소를 쓸 수 없는 환경이면 이번 방문에만 적용한다.
+    }
+    setTheme(next);
+  }
 
   useEffect(() => {
     // 화면 위쪽 35% 지점을 지난 마지막 섹션을 현재 위치로 본다.
@@ -49,7 +66,7 @@ export default function Sidebar({ name }: { name: string }) {
         top: 0,
         zIndex: 10,
         height: NAV_HEIGHT,
-        background: "rgba(10,15,28,.88)",
+        background: C.navBg,
         backdropFilter: "blur(10px)",
         borderBottom: `1px solid ${C.line}`,
         color: C.muted,
@@ -62,6 +79,7 @@ export default function Sidebar({ name }: { name: string }) {
       }}
     >
       <strong style={{ color: C.ink, fontSize: 18, whiteSpace: "nowrap" }}>{name}</strong>
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
       <nav aria-label="페이지 이동" style={{ display: "flex", gap: 4 }}>
         {ITEMS.map((i) => {
           const on = active === i.id;
@@ -78,7 +96,7 @@ export default function Sidebar({ name }: { name: string }) {
                 border: 0,
                 borderBottom: `3px solid ${on ? C.accent : "transparent"}`,
                 borderRadius: "6px 6px 0 0",
-                background: on || hover === i.id ? "rgba(255,255,255,.07)" : "transparent",
+                background: on || hover === i.id ? C.hover : "transparent",
                 color: on ? C.ink : "inherit",
                 fontFamily: "inherit",
                 fontSize: 16,
@@ -93,6 +111,30 @@ export default function Sidebar({ name }: { name: string }) {
           );
         })}
       </nav>
+      <button
+        type="button"
+        onClick={toggleTheme}
+        aria-label={theme === "dark" ? "화이트 모드로 전환" : "다크 모드로 전환"}
+        title={theme === "dark" ? "화이트 모드로 전환" : "다크 모드로 전환"}
+        style={{
+          appearance: "none",
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          width: 38,
+          height: 38,
+          flex: "0 0 auto",
+          borderRadius: 10,
+          border: `1px solid ${C.line}`,
+          background: C.panel,
+          color: C.ink,
+          fontSize: 18,
+          cursor: "pointer",
+        }}
+      >
+        {theme === "dark" ? "☀️" : "🌙"}
+      </button>
+      </div>
     </header>
   );
 }
