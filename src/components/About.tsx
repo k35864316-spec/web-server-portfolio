@@ -1,7 +1,10 @@
 import type { ProfileData } from "@/lib/profileData";
 import { C, S } from "@/lib/theme";
 
-export default function About({ p, db }: { p: ProfileData; db: boolean }) {
+export default function About({ p, db, loggedIn }: { p: ProfileData; db: boolean; loggedIn: boolean }) {
+  // 로그인하지 않았으면 프로젝트 저장소·배포 주소 링크도 숨긴다 (Project 와 같은 정보이므로).
+  const projectUrls = new Set(p.projects.flatMap((pr) => [pr.repo, pr.demo].filter(Boolean)));
+  const links = loggedIn ? p.links : p.links.filter((l) => !projectUrls.has(l.url));
   const rows = [
     { label: "이름", value: p.name },
     { label: "소속", value: p.school },
@@ -25,7 +28,7 @@ export default function About({ p, db }: { p: ProfileData; db: boolean }) {
         <div style={S.ledgerRow}>
           <dt style={{ color: C.muted }}>링크</dt>
           <dd style={{ margin: 0, display: "flex", flexWrap: "wrap", gap: "4px 18px" }}>
-            {p.links.map((l) => (
+            {links.map((l) => (
               <a key={l.url} href={l.url} target="_blank" rel="noreferrer" style={S.link}>{l.label} ↗</a>
             ))}
           </dd>

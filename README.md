@@ -6,6 +6,13 @@ Next.js + TypeScript + MongoDB(Mongoose)로 만든 개인 포트폴리오 홈페
 - 방명록(`/api/guestbook`)은 MongoDB 의 `guests` 컬렉션에 저장됩니다.
 - DB 에 연결할 수 없으면 기본 내용(`src/lib/profileData.ts`)으로 화면을 보여 줍니다.
 
+## 로그인 / 회원가입
+- `/register` 에서 가입, `/login` 에서 로그인합니다. **Project 내용은 로그인한 사용자에게만** 서버에서 그려 보냅니다.
+- 비밀번호는 bcrypt 해시로만 `users` 컬렉션에 저장합니다.
+- 로그인하면 랜덤 세션 토큰을 HttpOnly·SameSite=Lax·Secure 쿠키로 주고, DB(`sessions`)에는 토큰의 SHA-256 해시만 저장합니다. 세션은 7일 뒤 TTL 인덱스로 자동 삭제됩니다.
+- 같은 이메일로 1분에 5번까지만 로그인을 시도할 수 있습니다.
+- 추가 환경변수는 필요 없습니다 (`MONGODB_URI` 만 사용).
+
 ## 내용 수정
 `src/lib/profileData.ts` 만 고치면 됩니다. 배포 후 첫 접속 때 MongoDB 의 내용이 자동으로 갱신됩니다.
 

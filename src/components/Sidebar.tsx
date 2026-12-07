@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { logoutAction } from "@/app/actions";
 import { C, NAV_HEIGHT, THEME_KEY, type Theme } from "@/lib/theme";
 
 const ITEMS = [
@@ -11,7 +13,7 @@ const ITEMS = [
 ];
 
 /** 페이지 맨 위에 고정되는 메뉴. 버튼을 누르면 해당 내용으로 이동한다. */
-export default function Sidebar({ name }: { name: string }) {
+export default function Sidebar({ name, userName }: { name: string; userName: string | null }) {
   const [active, setActive] = useState("main");
   const [hover, setHover] = useState<string | null>(null);
   const [theme, setTheme] = useState<Theme>("dark");
@@ -111,6 +113,17 @@ export default function Sidebar({ name }: { name: string }) {
           );
         })}
       </nav>
+      {userName ? (
+        <form action={logoutAction} style={{ display: "flex", alignItems: "center", gap: 8, margin: 0 }}>
+          <span style={{ color: C.ink, fontSize: 14, whiteSpace: "nowrap" }}>{userName}님</span>
+          <button type="submit" style={smallBtn}>로그아웃</button>
+        </form>
+      ) : (
+        <span style={{ display: "flex", gap: 6 }}>
+          <Link href="/login" style={smallBtn}>로그인</Link>
+          <Link href="/register" style={smallBtn}>회원가입</Link>
+        </span>
+      )}
       <button
         type="button"
         onClick={toggleTheme}
@@ -138,3 +151,21 @@ export default function Sidebar({ name }: { name: string }) {
     </header>
   );
 }
+
+const smallBtn: React.CSSProperties = {
+  appearance: "none",
+  display: "inline-flex",
+  alignItems: "center",
+  height: 38,
+  padding: "0 12px",
+  borderRadius: 10,
+  border: `1px solid ${C.line}`,
+  background: C.panel,
+  color: C.ink,
+  fontFamily: "inherit",
+  fontSize: 14,
+  fontWeight: 600,
+  textDecoration: "none",
+  whiteSpace: "nowrap",
+  cursor: "pointer",
+};

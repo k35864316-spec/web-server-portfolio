@@ -1,8 +1,10 @@
 import About from "@/components/About";
 import Main from "@/components/Main";
 import Project from "@/components/Project";
+import ProjectLocked from "@/components/ProjectLocked";
 import Sidebar from "@/components/Sidebar";
 import Stack from "@/components/Stack";
+import { getCurrentUser } from "@/lib/auth";
 import { getProfile, getStackUsage } from "@/lib/profile";
 import { S } from "@/lib/theme";
 
@@ -10,6 +12,8 @@ import { S } from "@/lib/theme";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
+  // 로그인 여부는 서버에서 확인한다. 로그인하지 않으면 프로젝트 내용을 HTML 에 아예 넣지 않는다.
+  const user = await getCurrentUser();
   const { data, fromDb } = await getProfile();
   // 사용 빈도 그래프: DB 에 저장된 모든 프로젝트의 stack 을 집계한다.
   const { usage } = await getStackUsage(data);
@@ -25,12 +29,12 @@ export default async function Home() {
     : data;
   return (
     <>
-      <Sidebar name={p.name} />
+      <Sidebar name={p.name} userName={user?.name ?? null} />
       <main style={S.content}>
         <Main p={p} />
         <Stack p={p} usage={usage} />
-        <Project p={p} />
-        <About p={p} db={fromDb} />
+        {user ? <Project p={p} /> : <ProjectLocked />}
+        <About p={p} db={fromDb} loggedIn={!!user} />
       </main>
     </>
   );
