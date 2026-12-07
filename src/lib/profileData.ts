@@ -69,8 +69,8 @@ export const PROFILE: ProfileData = {
         { text: "XSS 방어", done: true },
         { text: "CSRF 방어", done: true },
       ],
-      repo: "https://github.com/k35864316-spec/safeboard",
-      demo: "https://safeboard-hazel.vercel.app/",
+      repo: "https://github.com/k35864316-spec/safeboard_fix_main",
+      demo: "https://safeboardfixmain.vercel.app/",
     },
     {
       title: "웹서버보안프로그래밍 실습 쇼핑몰",
@@ -107,7 +107,7 @@ export const PROFILE: ProfileData = {
   ],
   links: [
     { label: "GitHub", url: "https://github.com/k35864316-spec" },
-    { label: "팀 프로젝트 저장소", url: "https://github.com/k35864316-spec/safeboard" },
-    { label: "팀 프로젝트 배포 주소", url: "https://safeboard-hazel.vercel.app/" },
+    { label: "팀 프로젝트 저장소", url: "https://github.com/k35864316-spec/safeboard_fix_main" },
+    { label: "팀 프로젝트 배포 주소", url: "https://safeboardfixmain.vercel.app/" },
   ],
 };

@@ -22,5 +22,5 @@ npm run dev                  # http://localhost:3000
 3. MongoDB Atlas 의 Network Access 에 `0.0.0.0/0` 이 허용돼 있어야 합니다.
 
 ## 관련 링크
-- SafeBoard 저장소: https://github.com/k35864316-spec/safeboard
-- SafeBoard 배포 주소: https://safeboard-hazel.vercel.app/
+- SafeBoard 저장소: https://github.com/k35864316-spec/safeboard_fix_main
+- SafeBoard 배포 주소: https://safeboardfixmain.vercel.app/
